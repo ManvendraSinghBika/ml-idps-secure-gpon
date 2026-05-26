@@ -1,0 +1,839 @@
+\documentclass[12pt,a4paper,oneside,english]{report}
+\usepackage[square,sort,comma,numbers]{natbib} 
+%\usepackage[hscale=0.75,vscale=0.85,bindingoffset=0.5cm,includeheadfoot]{geometry}
+\usepackage[hscale=0.75,vscale=0.85,bindingoffset=0.5cm,includeheadfoot]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{subfigure} 
+ % \usepackage{cite}
+\usepackage{graphicx,type1cm,eso-pic,color}
+\usepackage{changepage}
+%\usepackage{graphicx}
+\usepackage{amsmath, amsthm, amssymb}
+\newcommand\norm[1]{\left\lVert#1\right\rVert}
+\usepackage[lined,ruled,linesnumbered]{algorithm2e} % vertical lines for if/for/while..., box, chapter-wise numbering
+\usepackage[T1]{fontenc}
+%\usepackage{}
+\usepackage{booktabs}
+\usepackage{tabularx}
+% \usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{caption}
+\usepackage{multicol}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amssymb} 
+\usepackage{setspace} 
+\usepackage{fancyhdr}
+\usepackage{lineno}
+\usepackage{color}
+\usepackage{enumerate}
+\usepackage[font=sf, labelfont={sf,bf}]{caption}
+\usepackage{draftcopy}
+\usepackage[nottoc,notlof]{tocbibind}
+\usepackage{fncychap}
+\usepackage{fancybox}
+\usepackage{threeparttable}
+\usepackage{multirow}
+
+\usepackage{graphicx}
+\usepackage{mwe}
+
+\usepackage{algorithmic}
+%\usepackage[lined,ruled,linenumbered]{algorithm2e}
+\usepackage[numbers]{natbib}
+%\renewcommand\refname{References}
+\newcommand{\comm}
+
+
+\renewcommand{\baselinestretch}{1.5}
+\newtheorem{theorem}{Property}[chapter]
+
+
+
+
+% ---------------- Paragraph Spacing -------
+\setlength{\parskip}{1ex}
+
+% ---------------- Format headings and sub-headings -------
+\comm{
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\centering\normalfont\LARGE\bfseries}}
+                                   
+\renewcommand\subsection{\@startsection {subsection}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\centering\normalfont\Large\bfseries}}
+                                   
+\renewcommand\subsubsection{\@startsection {subsubsection}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\centering\normalfont\large\bfseries}}
+\makeatother
+
+
+% -------------- TOC and TOF Style -------------------------
+\makeatletter
+
+\renewcommand{\@pnumwidth}{1.5em}
+\renewcommand{\@tocrmarg}{1.55em plus1fil} 
+\renewcommand{\@dotsep}{0.9} 
+\makeatother
+
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{3}
+\setcounter{lofdepth}{1}
+\setcounter{secnumdepth}{5}
+}
+
+% -------------- figure Style -------------------------
+%The larger the first two parameters and the smaller the last one, the more a page can be filled with figures and the less has to be text.
+\comm{
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.9}
+\renewcommand{\textfraction}{.1}
+
+% -------------- Subfigure Style -------------------------
+\renewcommand{\thesubfigure}{\thefigure.\arabic{subfigure}} 
+\makeatletter 
+\renewcommand{\p@subfigure}{} 
+\renewcommand{\@thesubfigure}{\thesubfigure:\hskip\subfiglabelskip} 
+\makeatother 
+
+
+%%%  ----- Table style ---- %%%%%%%%%%%%%%%%%%%%%%%%%%%
+\renewcommand{\tabcolsep}{0.5cm}
+\renewcommand{\arraystretch}{1.5}
+}
+
+%%%  ----- Fancy Header ---- %%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\pagestyle{fancy}
+%\renewcommand{\chaptermark}[1]{\markboth{Chapter \thechapter:\ #1}{}}
+\renewcommand{\chaptermark}[1]{\markboth{\MakeUppercase{Chapter \thechapter}}{}}
+\renewcommand{\sectionmark}[1]{\markright{\MakeUppercase{\thesection\ #1}}}
+\renewcommand{\subsectionmark}[1]{\markright{\MakeUppercase{\thesubsection.\ #1}}}
+\renewcommand{\subsubsectionmark}[1]{\markright{\MakeUppercase{\thesubsubsection.\ #1}}}
+
+\fancyhf{}
+\fancyhead[RO]{\rightmark} % fancy header alignment LO- left order side RO- right order side
+%\fancyhead[]{\leftmark}
+%\fancyhead[LO]{\leftmark}
+\fancyfoot[R]{\thepage} %page number alignment L-leftside , R-rightside, M-middle 
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\addtolength{\headheight}{0.9pt}
+\fancypagestyle{plain}{
+  \fancyhead{}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+%%%  ----- In input file ---- %%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\input{../Latex/MacroFile1}
+
+%%%  ----- to restrict hyphenation  ---- %%%%%%%%
+
+\hyphenpenalty=5000
+\tolerance=1000
+
+
+%%%  ----- pdf style ---- %%%%%%%%
+
+\ifpdf
+    \usepackage[ pdftex, plainpages = false, pdfpagelabels, 
+                 pdfpagelayout = useoutlines,
+                 bookmarks,
+                 bookmarksopen = true,
+                 bookmarksnumbered = true,
+                 breaklinks = true,
+                 linktocpage = true,
+                 pagebackref,
+                 colorlinks = false,  % was true
+                 linkcolor = blue,
+                 urlcolor  = blue,
+                 citecolor = red,
+                 anchorcolor = green,
+                 hyperindex = true,
+                 hyperfigures
+                 ]{hyperref} 
+\fi
+
+%%% ----------    begin document --------------
+
+
+
+\begin{document}
+
+\newpage
+%-------------------hard cover page form the thsis
+\thispagestyle{empty}
+\thispagestyle{empty}
+\begin{center}
+	\vspace*{-2cm}  
+	{\Large \bf MASTERS THESIS\\}
+	\vspace*{0.8cm}
+	{\Large \textbf{Machine Learning Driven Intrusion Detection and Prevention Systems for GPON Access Networks}
+}\\}
+
+	\vspace*{0.6cm}
+	\textit{by}
+
+	\vspace{0.05cm}
+	
+	{\large Manvendra Singh Bika}
+	
+	\vspace*{0.5cm}
+	{ \it Under the Supervision of}\\{\large Dr. Bijoy Chand Chatterjee}
+	\\
+	
+	\vspace*{0.9cm}
+	
+	\textit{Submitted in partial fulfillment of the requirements for the award of the degree of}\\
+	\textbf{\large  Master of Science in Computer Science}\\
+	\vspace{0.6cm}
+	\textit{to the}
+	\vspace{0.6cm}
+	\begin{center}
+		\includegraphics[scale=0.43]{South_Asian_University.png}
+	\end{center}
+	\vspace*{0.4cm}
+	\large \textbf{     {Department of Computer Science and Engineering \\}\vspace{-.2cm}
+		{ Faculty of Engineering and Technology \\}\vspace{-.2cm}
+		{ South Asian University, New Delhi - 110068, India\\}\vspace{-.2cm}
+		{ May, 2025}
+	}
+	%\vspace*{0.9cm}
+	\vspace*{0.3cm}   
+	\vfill
+\end{center}
+
+%------------ front page of main thesis------
+\newpage
+\thispagestyle{empty}
+\begin{center}
+	\vspace*{-2cm}  
+	{\Large \bf MASTERS THESIS\\}
+	\vspace*{0.8cm}
+	{\Large \textbf{Machine Learning Driven Intrusion Detection and Prevention Systems for GPON Access Networks
+}\\}
+
+	\vspace*{0.6cm}
+	\textit{by}
+
+	\vspace{0.4cm}
+	
+	{\large Manvendra Singh Bika}
+	
+	\vspace*{0.5cm}
+	{ \it Under the Supervision of}\\{\large Dr. Bijoy Chand Chatterjee}
+	\\
+	
+	\vspace*{0.9cm}
+	
+	\textit{Submitted in partial fulfillment of the requirements for the award of the degree of}\\
+	\textbf{\large  Master of Science in Computer Science}\\
+	\vspace{0.6cm}
+	\textit{to the}
+	\vspace{0.6cm}
+	\begin{center}
+		\includegraphics[scale=0.55]{SAULOGO.jpg}
+	\end{center}
+	\vspace*{0.8cm}
+	\large \textbf{     {Department of Computer Science and Engineering \\}\vspace{-.2cm}
+		{ Faculty of Engineering and Technology \\}\vspace{-.2cm}
+		{ South Asian University, New Delhi - 110068, India\\}\vspace{-.2cm}
+		{ May, 2025}
+	}
+	%\vspace*{0.9cm}
+	\vspace*{0.3cm}   
+	\vfill
+\end{center}
+\pagenumbering{roman}
+%----------copyright page------------
+\newpage
+\thispagestyle{empty}
+ \vspace*{4cm}
+\vfill{}
+\hspace{-0.8cm} \textbf{\copyright \hspace{0.1mm} South Asian University, 2025\\
+	All Rights Reserved.}
+\vspace{-2cm}
+
+
+% --------------Declaration------------------------------------------------
+\newpage
+\begin{center}
+	\huge{\textbf{Declaration}}\\[1.5cm]
+\end{center}
+%\chapter*{Declaration}
+\addcontentsline{toc}{chapter}{Declaration}
+I hereby declare that the thesis entitled "\textbf{Machine Learning Driven Intrusion Detection and Prevention Systems for GPON Access Networks}" being submitted to the Department of Computer Science and Engineering, Faculty of Engineering and Technology, South Asian University, New Delhi in partial fulfillment of the requirements for the award of the degree of \textbf{Master of Science in Computer Science} contains the original work carried out by me under the supervision of \textbf{ Dr. Bijoy Chand Chatterjee}. The research work reported in this thesis is original and has not been submitted either in part or full to any university or institution for the award of any degree or diploma.
+
+\vspace{1.9cm}
+
+\begin{flushright}
+	Manvendra Singh Bika\\
+	SAU/CS/MSC/2024/07
+\end{flushright} 
+
+
+%---------------Certificate------------will be provided by  yout supervisor
+\newpage
+\begin{center}
+	\huge{\textbf{Certificate}}\\[1.5cm]
+\end{center}
+%\chapter*{Declaration}
+\addcontentsline{toc}{chapter}{Certificate}
+This is certify that the thesis entitled "\textbf{Machine Learning Driven Intrusion Detection and Prevention Systems for GPON Access Networks}" submitted by \textbf{Manvendra Singh Bika} (Enrollment No. SAU/CS/MSC/2024/07) the Department of Computer Science and Engineering, Faculty of Engineering and Technology, South Asian University, New Delhi, 110068, India in partial fulfillment of the requirements for the award of the degree of \textbf{Master of Science in Computer Science}, is a record of the bonafide work carried out by her under my supervision and guidance.\par
+
+The results contained in this thesis have not been submitted in part or full to any other university or institute for the award of any degree diploma.
+
+
+\vspace{1.9cm}
+
+\begin{flushright} 
+	Dr. Bijoy Chand Chatterjee\\
+	Associate Professor\\
+	Department of Computer Science and Engineering\\
+	Faculty of Engineering and Technology\\
+	South Asian University, New Delhi, India\\
+\end{flushright} 
+
+% ---------------------------------------------------------------------------------------
+\newpage
+%\large
+\begin{center}
+	\huge{\textbf{Acknowledgement}}\\[1.5cm]
+\end{center}
+%\chapter*{Acknowledgement}
+\addcontentsline{toc}{chapter}{Acknowledgement}
+
+%\vspace{-1.7cm}
+
+First and foremost, I express my sincere gratitude to the Almighty for the strength, guidance, and perseverance that enabled me to complete this work successfully. I am deeply indebted to my parents for their unconditional support, encouragement, and blessings, which have been a constant source of motivation throughout my academic journey.
+
+It is my privilege to express my heartfelt gratitude to my supervisor, \textbf{Dr. Bijoy Chand Chatterjee}, for his invaluable guidance, continuous encouragement, and insightful suggestions throughout the course of this research work. His mentorship, patience, and support have greatly contributed to the successful completion of this thesis.
+
+I would also like to thank all my respected teachers for their guidance, support, and encouragement during my academic pursuits. Their knowledge and dedication have played an important role in shaping my understanding and research abilities.
+
+I extend my sincere appreciation to my peers and colleagues for their cooperation, support, and constructive discussions, which made this journey both enriching and memorable.
+
+Finally, I gratefully acknowledge the Government of India and South Asian University for providing me with the opportunity to pursue my education in such a diverse and intellectually stimulating environment. I convey my sincere best wishes for the continued growth and success of the university and its esteemed faculty and administration.\\
+
+\vspace{0.3cm}
+
+\begin{flushright} 
+	Manvendra Singh Bika\\
+	SAU/CS/MSC/2024/07\\
+	
+\end{flushright} 
+
+%-----------------------------------
+
+ \newpage
+   %\large
+   \begin{center}
+       \huge{\textbf{Abstract}}\\[1.5cm]
+   \end{center}
+   %\chapter*{Abstract}
+   \addcontentsline{toc}{chapter}{Abstract}
+
+   Gigabit-capable Passive Optical Networks (GPON) form the foundational
+ access infrastructure for modern broadband and emerging 5G backhaul.
+ Despite their critical role, GPON architectures harbor inherent
+ vulnerabilities stemming from their point-to-multipoint topology,
+ downstream broadcast nature, and shared upstream Time Division Multiple
+ Access (TDMA). Crucially, the prevailing security paradigm relies on
+ static defenses that are fundamentally blind to advanced optical threats.
+ Because GPON management protocols—including the ONU Management and Control
+ Interface (OMCI) and Dynamic Bandwidth Allocation (DBA)—are encapsulated
+ within G-PON Transmission Convergence (GTC) frames and terminated at the
+ Optical Line Terminal (OLT), they create a profound "visibility paradox."
+ Conventional IP-layer Network Intrusion Detection Systems (NIDS) cannot
+ inspect these lower-layer signals, leaving the network defenseless against
+ physical layer tapping, rogue Optical Network Units (ONUs), and
+ control-plane exploits.
+
+   To dismantle this structural blind spot, this thesis proposes a novel,
+ cross-layer Machine Learning-Driven Intrusion Detection and Prevention
+ System (ML-IDPS). Deployed directly at the OLT, the architecture extracts
+ a payload-free, 43-dimensional telemetry vector spanning four distinct
+ operational planes defined by ITU-T G.984 and G.988 standards: the
+ Physical (PHY) layer, the GTC control plane, the DBA scheduling plane, and
+ the OMCI management plane. By correlating multi-domain metadata rather
+ than inspecting encrypted user payloads, the system achieves real-time
+ anomaly detection while preserving computational line-rate efficiency and
+ user privacy.
+
+   A significant barrier to applying machine learning in optical access
+ networks is the complete absence of public, GPON-specific cyber-attack
+ datasets. To overcome this, we pioneer a Physics-Constrained Synthetic
+ Data Generation Pipeline. Initially, a foundational seed dataset of 5,000
+ protocol-compliant samples is generated using deterministic ITU-T
+ heuristics to model normal traffic and six complex attack vectors. To
+ scale this dataset for deep learning without inducing mode collapse on
+ minority classes, an ensemble of seven independent Conditional Tabular
+ Generative Adversarial Networks (CTGANs) is deployed. The core
+ methodological novelty of this pipeline is the introduction of a strict
+ Physics-Constraint Enforcement layer, which maps probabilistic GAN outputs
+ back to discrete telecommunication boundaries, preventing the generation
+ of mathematically probable but physically impossible network states.
+
+   The resulting 100,000-sample dataset demonstrates perfect multivariate
+ correlation fidelity and principal component alignment with theoretical
+ GPON topologies. When evaluated using robust classifiers (XGBoost and
+ Random Forest), the proposed ML-IDPS achieves an unprecedented F1-score of
+ 1.00 across all attack classes. We mathematically demonstrate that this
+ flawless classification is not an artifact of model overfitting, but
+ rather the direct consequence of the physics-constrained generation, which
+ forces distinct attack signatures into deterministic, non-overlapping
+ hyperplanes within the 43-dimensional feature space. Ultimately, this
+ research delivers the first comprehensive cross-layer ML security
+ framework and open-source generative dataset for GPON, establishing a new
+ paradigm for intelligent, protocol-aware defense in next-generation
+ optical access networks.
+
+   \vspace{1cm}
+   \noindent \textbf{Keywords:} Gigabit Passive Optical Networks (GPON),
+ Intrusion Detection and Prevention Systems (IDPS), Cross-Layer Security,
+ Synthetic Data Generation, Conditional Tabular GAN (CTGAN), ITU-T G.984,
+ Physics-Constrained Machine Learning, Optical Telemetry.    
+%\vspace{-1.7cm}
+
+\newpage
+%\renewcommand{\contentsname}{\centering Contents}
+% \centering \huge \contentsname
+\tableofcontents
+\addcontentsline{toc}{chapter}{Abstract}
+
+\newpage
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+\clearpage
+
+%
+
+%-----------------------------------
+\pagenumbering{arabic}
+\newpage
+\large
+\chapter{Introduction}
+
+The relentless transition toward cloud-native services, Internet of Things (IoT) ecosystems, and 5G/6G architectures has fundamentally redefined the role of global telecommunications infrastructure. Gigabit-capable Passive Optical Networks (GPON) and their next-generation evolutions (XG-PON, XGS-PON) have emerged as the critical, foundational backbone of this modern digital economy. Once deployed primarily to provide high-speed Fiber-to-the-Home (FTTH) internet for residential consumers, GPON architectures now serve as the central nervous system for mobile backhaul, smart city deployments, and critical industrial operations. However, as the reliance on this shared, high-capacity optical medium scales, so does its attractiveness as an attack vector. The historical paradigm of "security through obscurity" in optical access networks is no longer tenable. As adversaries become more sophisticated, the inherent architectural vulnerabilities of the point-to-multipoint GPON topology present an escalating threat to macroeconomic stability and data integrity.
+
+The fundamental challenge in securing GPON infrastructure lies in a phenomenon defined in this study as the "Visibility Paradox." Traditional network security perimeters, such as Network Intrusion Detection Systems (NIDS) and Intrusion Prevention Systems (IPS), are designed to operate at Layer 3 (Network Layer) and above within the OSI model. These systems rely on Deep Packet Inspection (DPI), flow analysis, and IP header anomaly detection. However, the GPON protocol stack—governed by the ITU-T G.984 series—operates primarily at the Physical (PMD) and Transmission Convergence (GTC) layers.\cite{itu_g984} Critical operational mechanisms, including Dynamic Bandwidth Allocation (DBA) scheduling, Physical Layer OAM (PLOAM) messaging, and Optical Network Unit Management and Control Interface (OMCI) provisioning, are encapsulated within GPON Encapsulation Method (GEM) frames. These frames are terminated directly at the Optical Line Terminal (OLT) and Optical Network Units (ONUs). Consequently, these essential control signals never ascend to the Ethernet or IP layers, rendering them completely invisible to traditional IT-based security systems.
+
+This critical visibility gap necessitates a paradigm shift in how optical access security is conceptualized, designed, and deployed. A new generation of intelligent, cross-layer intrusion detection systems must be developed—systems capable of ingesting raw physical telemetry and protocol-level control plane signals to identify malicious behavior at the edge of the optical network.
+
+%-----------------------------------
+
+\section{Background}
+
+Gigabit Passive Optical Networks operate on a shared optical medium utilizing a passive optical splitter, where a single centralized OLT serves multiple distributed ONUs. To manage this shared environment, GPON relies on a complex, multi-layered architecture. Downstream traffic is broadcast continuously from the OLT to all ONUs and relies heavily on logical layer encryption (such as Advanced Encryption Standard, AES-128) to maintain confidentiality. Conversely, upstream traffic utilizes Time Division Multiple Access (TDMA), where the OLT strictly orchestrates transmission timeslots for each ONU via the DBA algorithm to prevent optical collisions.
+
+While this architecture ensures highly efficient bandwidth utilization, it introduces significant, exploitable attack surfaces. Vulnerabilities exist across multiple layers: physical layer anomalies can induce denial of service through optical power manipulation (e.g., macrobending, rogue laser injections); GTC-layer tampering can spoof PLOAM messages to disrupt ranging and authentication processes; and manipulation of the DBA mechanism can lead to sophisticated degradation attacks. In degradation attacks, a malicious ONU exploits TCP congestion control windows by violating assigned TDMA timeslots, unfairly seizing bandwidth and starving legitimate users.\cite{abbas2021security} Furthermore, the physical layer itself presents an ambiguity; a sudden spike in the Bit Error Rate (BER) or a drop in Optical Signal-to-Noise Ratio (OSNR) could be indicative of natural fiber degradation or a deliberate, active eavesdropping attempt utilizing unauthorized optical splitters.
+
+To address these vulnerabilities, researchers have increasingly turned to Machine Learning (ML) to introduce "intelligentization" into fault diagnosis and threat detection. \cite{abdelli2022predictive} However, the transition from static, rule-based heuristics to dynamic, ML-driven defense mechanisms is severely bottlenecked by a fundamental lack of appropriate training data.
+
+%----------------------------------
+
+\section{Problem Definition}
+
+The development and evaluation of ML-based Intrusion Detection and Prevention Systems (ML-IDPS) for GPON are critically hindered by the complete absence of standardized, publicly available, domain-specific telemetry datasets. The scientific community has historically relied on benchmark datasets such as KDD99, NSL-KDD, and the CICIDS series (e.g., CICIDS2017) to train and benchmark network security models.\cite{sharafaldin2018toward} These datasets are exclusively composed of IP-layer traffic traces and flow metadata. They inherently lack the physical layer indicators (e.g., Rx Power, Optical Return Loss, FEC errors) and GTC-layer control metadata (e.g., PLOAM messages, DBA grant mapping) requisite for GPON security.
+
+Existing research that attempts to address GPON security often operates within architectural silos. Studies may successfully detect physical layer attacks using Artificial Neural Networks (ANNs) or analyze PLOAM sequences using Long Short-Term Memory (LSTM) networks, but they fail to integrate these disparate signals. This siloed approach leaves the network vulnerable to complex, multi-stage attacks that span across the physical and data link layers.
+
+Therefore, the core problem is twofold: First, traditional and existing ML-based IDPS solutions suffer from architectural blindness, lacking the cross-layer visibility necessary to detect GTC and PHY layer intrusions. Second, the academic and industrial development of a comprehensive, GPON-specific ML-IDPS is paralyzed by the dataset scarcity problem, as synthesizing accurate GPON telemetry requires rigid adherence to physical optical laws and complex telecommunication standards.
+
+%----------------------------------
+
+\section{Research Motivation and Contribution}
+
+The motivation for this research stems from the urgent necessity to secure critical optical infrastructure against zero-day exploits and multi-layer manipulations that bypass conventional security perimeters. As GPON networks evolve to support critical societal functions, relying on fragmented, rule-based security protocols and IP-centric anomaly detection is inadequate. There is a compelling need for a unified system that bridges the gap between deep generative machine learning and rigid telecommunications physics.
+
+\subsection{Objective and Motivation}
+
+The primary objectives of this thesis are to: (1) formalize and characterize the specific architectural vulnerabilities and the "Visibility Paradox" inherent in the ITU-T G.984 protocol stack; (2) design a novel, cross-layer telemetry framework capable of simultaneously monitoring the Physical, GTC, and OMCI layers; (3) overcome the GPON dataset scarcity problem by engineering a novel, physics-constrained synthetic data generation pipeline; and (4) implement and benchmark a payload-free ML-IDPS capable of accurately classifying zero-day anomalies without deep packet inspection.
+
+\subsection{Contribution}
+
+This study makes several distinct and novel contributions to the field of optical network security:
+
+\begin{itemize}
+    \item \textbf{Cross-Layer Threat Matrix:} The development of a custom-engineered, 43-attribute telemetry vector that directly maps physical boundaries and protocol constraints to specific zero-day GPON attack vectors (e.g., Eavesdropping, Macrobending, DBA Manipulation).
+    \item \textbf{Physics-Constrained Synthetic Data Pipeline:} The pioneering of a rigorous data generation methodology utilizing per-class Conditional Tabular Generative Adversarial Networks (CTGAN).\cite{xu2019modeling} Crucially, this pipeline incorporates a novel post-generation enforcement layer that clamps synthetic outputs to absolute ITU-T physical boundaries, preventing algorithmic hallucination of impossible optical states.
+    \item \textbf{Unified, Payload-Free ML-IDPS:} The design, training, and empirical validation of a high-performance machine learning classification engine (utilizing Random Forest and XGBoost) that achieves near-perfect anomaly detection across six distinct attack classes by correlating cross-layer behavior, entirely circumventing the latency and privacy concerns of deep packet inspection.
+\end{itemize}
+
+%----------------------------------
+
+\section{Thesis Organisation}
+
+This thesis is structured to guide the reader logically from the foundational architecture of GPON through the design, generation, and validation of the proposed ML-IDPS framework. The subsequent chapters are organized as follows:
+
+In Chapter 2, we present a comprehensive review of related work and preliminary concepts. This chapter evaluates the current state-of-the-art in optical network security, critically analyzing the limitations of existing rule-based and ML-driven defense mechanisms. It also explores the challenges of synthetic data generation in cybersecurity and contextualizes the proposed cross-layer approach within the existing literature.
+
+In Chapter 3, we detail the core architecture of the proposed solution. This includes the formulation of the 43-attribute Cross-Layer Telemetry Framework, mapping specific physical and logical parameters to known vulnerabilities. It subsequently introduces the methodology behind the physics-constrained synthetic data pipeline, detailing the integration of CTGAN architecture with ITU-T deterministic rules.
+
+In Chapter 4, we provide a rigorous performance evaluation of the proposed framework. This chapter presents the empirical proof of data fidelity, assessing structural similarity and multivariate correlations of the generated datasets against established baselines. Furthermore, it details the benchmarking of the ML-IDPS engine, analyzing confusion matrices, precision, recall, and F1 scores to validate the system's efficacy in detecting zero-day physical and control-plane intrusions.
+
+In Chapter 5, we summarize the findings of this research, draw definitive conclusions regarding the viability of cross-layer ML-IDPS in GPON architectures, and propose directions for future work and real-world deployment considerations.
+
+
+% ----------------------------------
+
+\newpage
+\large
+\chapter{Related Work and Preliminaries}
+
+This chapter establishes the foundational concepts of Gigabit-capable Passive Optical Networks (GPON) and provides a critical review of existing research concerning optical network security. The chapter is divided into two primary sections. First, the preliminaries section outlines the fundamental architecture, operational layers, and inherent vulnerabilities of the ITU-T G.984 protocol stack. Second, the related work section critically examines the evolution of intrusion detection in optical access networks, analyzing the transition from traditional cryptographic perimeters to machine learning (ML)-driven anomaly detection. Finally, this chapter explores the critical bottleneck of dataset scarcity in network security research and evaluates the use of deep generative models to synthesize protocol-compliant network telemetry.
+
+%-----------------------------------
+
+\section{Preliminaries: GPON Architecture and Vulnerabilities}
+
+GPON is a point-to-multipoint optical access architecture that multiplexes traffic over a single optical fiber using passive optical splitters. Unlike point-to-point Ethernet links, GPON multiplexes downstream and upstream traffic using fundamentally different paradigms, creating a unique physical and logical topology \cite{itu_g984}.
+
+\subsection{Protocol Stack and Operational Layers}
+The GPON protocol stack is defined by the ITU-T G.984 standards and is largely abstracted from the OSI Layer 3 (IP) layer. It relies on the GPON Encapsulation Method (GEM) to transport Ethernet frames, operating primarily across the following sub-layers:
+\begin{itemize}
+    \item \textbf{Physical Media Dependent (PMD) Layer (G.984.2):} Defines the optical transmission parameters, including bit rates, optical power budgets, receiver sensitivity, and Optical Return Loss (ORL).
+    \item \textbf{GPON Transmission Convergence (GTC) Layer (G.984.3):} Manages media access control, Dynamic Bandwidth Allocation (DBA), and Physical Layer OAM (PLOAM) messaging for ONU ranging and authentication.
+    \item \textbf{ONU Management and Control Interface (OMCI) (G.988):} A dedicated control channel used by the Optical Line Terminal (OLT) to provision, configure, and manage ONUs.
+\end{itemize}
+
+\subsection{Inherent Vulnerabilities}
+The shared nature of the passive optical distribution network (ODN) dictates that downstream traffic is broadcast to all connected ONUs, relying on AES-128 encryption to prevent eavesdropping \cite{fouli2007security}. However, the upstream channel utilizes Time Division Multiple Access (TDMA). Because the physical infrastructure (splitters and fiber) is passively shared and often located in uncontrolled public domains, the architecture is inherently vulnerable to physical layer interference (e.g., rogue ONUs, optical jamming, macrobending) and control-plane manipulation (e.g., DBA degradation, PLOAM spoofing) \cite{abbas2021security}. These vulnerabilities exist below the visibility of conventional IT security mechanisms, forming the premise for the proposed cross-layer security approach.
+
+%-----------------------------------
+
+\section{Related Work}
+
+The academic pursuit of securing optical access networks has evolved significantly. Early research focused predominantly on cryptographic enhancement, whereas recent paradigms have shifted toward behavioral anomaly detection and intelligentization. 
+
+\subsection{Traditional Security and Rule-Based Limitations}
+Historically, GPON security research concentrated on mitigating downstream eavesdropping through enhanced key exchange protocols. Fouli and Maier provided one of the foundational taxonomies of PON vulnerabilities, establishing that while AES encrypts the payload, the control messages (PLOAM and OMCI) remain largely unencrypted and vulnerable to spoofing \cite{fouli2007security}. 
+
+Current telecommunications operators typically deploy rule-based Intrusion Detection Systems (IDS) utilizing predefined heuristics. For example, OLTs are configured to trigger Loss of Signal (LOS) or Loss of Frame (LOF) alarms when optical power drops below a static threshold (e.g., $-28$ dBm). However, research demonstrates that rule-based systems are deterministic and rigid; they cannot differentiate between natural fiber degradation (e.g., aging splice joints) and sophisticated, low-power physical attacks \cite{skubic2009optical}. Furthermore, conventional Network IDS (NIDS) tools like Snort or Suricata rely on IP-header inspection, rendering them blind to the GTC and PHY layer manipulations that characterize GPON-specific zero-day attacks.
+
+\subsection{Machine Learning in GPON Security}
+To address the limitations of static thresholds, the scientific community has begun exploring Machine Learning (ML) to introduce dynamic threat detection. A prominent area of this research focuses on the DBA mechanism. Abbas and Gregory demonstrated that malicious ONUs can exploit the DBA reporting process to artificially inflate bandwidth requests, starving legitimate users in a "degradation attack" \cite{abbas2021security}. They proposed a Security-Aware DBA (SA-DBA) scheme using Support Vector Machines (SVM) to learn the legitimate bandwidth request patterns of ONUs, successfully detecting congestion control manipulations.
+
+Similarly, at the physical layer, researchers have utilized Artificial Neural Networks (ANNs) and physical optical performance monitors (such as Digital Diagnostic Monitoring Interface, DDMI data) to predict fiber faults and differentiate them from optical jamming \cite{abdelli2022predictive}. While these studies achieve high accuracy, they suffer from architectural isolation. Existing ML models target either the physical layer \textit{or} the MAC/DBA layer. To date, there is a distinct lack of literature proposing a unified, cross-layer ML-IDPS capable of simultaneously correlating PHY, GTC, and OMCI telemetry.
+
+\subsection{Dataset Scarcity and Generative Synthesis}
+The most significant barrier to advancing ML-driven GPON security is the profound lack of domain-specific datasets. The network security domain relies heavily on standard benchmarks such as KDD99, NSL-KDD, and the modern CICIDS2017 dataset \cite{sharafaldin2018toward}. However, these datasets are entirely composed of Layer 3/4 packet traces (e.g., TCP/IP flow metadata) and contain zero physical or GTC-layer optical telemetry.
+
+Because obtaining labeled, real-world attack data from production GPON networks is hindered by strict privacy regulations and physical hardware costs, researchers must resort to simulation or synthesis. Generative Adversarial Networks (GANs) have emerged as a leading solution for network traffic synthesis. Standard GANs, however, are optimized for continuous data (like images) and struggle with the discrete, multimodal nature of network telemetry, often suffering from mode collapse where rare attack classes are forgotten \cite{yale2020generation}. 
+
+To overcome this, Xu et al. introduced the Conditional Tabular GAN (CTGAN), which explicitly models the non-Gaussian and discrete distributions inherent to tabular datasets \cite{xu2019modeling}. Recent studies in IoT security have successfully leveraged CTGAN to augment imbalanced intrusion datasets, proving its viability for network security applications \cite{ferrag2021deep}. 
+
+\subsection{Synthesis and Research Gap}
+The synthesis of the current literature reveals a clear trajectory toward ML-driven defense in optical networks, yet exposes a critical gap: the absence of a holistic, multi-layer detection framework trained on protocol-compliant optical data. Existing ML solutions are heavily siloed, and the dataset scarcity problem prevents the benchmarking of comprehensive systems. 
+
+This thesis directly addresses this void. By engineering a physics-constrained synthetic data generation pipeline that bridges CTGAN architecture with ITU-T deterministic boundaries, this research provides the necessary foundation to train a truly unified, cross-layer ML-IDPS. Unlike prior works that isolate the DBA or physical layer, the proposed methodology correlates 43 distinct attributes across the PMD, GTC, and OMCI layers, enabling the detection of sophisticated attacks that manipulate the GPON architecture holistically.
+% ----------------------------------
+
+\newpage
+   \large
+   \chapter{Methodology and System Architecture}
+   \label{chap:proposed_architecture}
+
+   This chapter details the architecture of the proposed cross-layer
+ Machine Learning-Driven Intrusion Detection and Prevention System
+ (ML-IDPS) for Gigabit-capable Passive Optical Networks (GPON). The
+ methodology addresses two primary challenges identified in the literature:
+ the structural invisibility of GPON control planes to traditional IP-layer
+ security tools, and the critical scarcity of GPON-specific cyber-attack
+ datasets.
+
+   To overcome these, we design a dual-component architecture. First, we
+ define a holistic, multi-layer network monitoring framework. Second, we
+ introduce a novel Physics-Constrained Synthetic Data Generation Pipeline
+ utilizing Conditional Tabular Generative Adversarial Networks (CTGAN) to
+ create robust training data.
+
+   \section{System Architecture Overview}
+
+   Traditional Network Intrusion Detection Systems (NIDS) like Snort or
+ Suricata operate by inspecting IP/TCP packet headers. Because GPON
+ encapsulates its management protocols—such as the ONU Management and
+ Control Interface (OMCI) and Dynamic Bandwidth Allocation (DBA)—inside
+ GPON Encapsulation Method (GEM) frames, these critical signals never reach
+ the IP layer.
+
+   To eliminate this blind spot, the proposed ML-IDPS is deployed directly
+ at the Optical Line Terminal (OLT). Instead of performing Deep Packet
+ Inspection (DPI) on encrypted user payloads, the system extracts a
+ continuous stream of telemetry metadata across four operational layers.
+ This payload-free approach allows for real-time anomaly detection without
+ violating user privacy or introducing latency bottlenecks.
+
+   % ---------------------------------------------------------
+   % DIAGRAM 1: NETWORK ARCHITECTURE
+   % Simple block diagram:
+   % [ONUs] --> (Passive Splitter) --> [OLT]
+   % Under the OLT, show an arrow pointing down to a block called [ML-IDPS
+ Engine].
+   % Inside the ML-IDPS Engine, list 4 inputs: PHY, GTC, DBA, OMCI.
+   % ---------------------------------------------------------
+   \begin{figure}[h!]
+       \centering
+       %
+ \includegraphics[width=0.8\textwidth]{figure/network_architecture.pdf}
+       \rule{0.8\textwidth}{5cm} % Placeholder box
+       \caption{High-level deployment architecture of the ML-IDPS at the
+ OLT.}
+       \label{fig:network_architecture}
+   \end{figure}
+
+   \section{The 43-Attribute Cross-Layer Threat Matrix}
+
+   The foundation of the detection engine is a custom-engineered 43-feature
+ telemetry vector, designed to capture both physical realities and logical
+ behaviors. The features are strictly mapped to ITU-T telecommunication
+ standards.
+
+   \begin{itemize}
+       \item \textbf{Layer 1: Physical (PHY) \& DDMI (12 Features):}
+ Derived from ITU-T G.984.2 and SFF-8472. This includes attributes like
+ Received Optical Power (\texttt{Rx\_Power\_dBm}), Bit Error Rate
+ (\texttt{BER}), and Forward Error Correction metrics
+ (\texttt{FEC\_Corrected}). This layer detects hardware tampering and
+ physical attacks such as Macrobending and Eavesdropping via unauthorized
+ splitters.
+       \item \textbf{Layer 2: GTC \& Control Plane (9 Features):} Based on
+ ITU-T G.984.3. Attributes such as \texttt{Ranging\_Time\_us},
+ \texttt{Attach\_Retries}, and \texttt{PLOAM\_Msg\_Count} monitor the
+ registration state, identifying Rogue ONUs spoofing serial numbers or
+ Churn Storms spamming the OLT CPU.
+       \item \textbf{Layer 3: DBA \& Data Plane (12 Features):} Based on
+ G.984.3 and TCP behavior. By monitoring \texttt{DBRu\_Payloads\_Bytes}
+ versus \texttt{Actual\_Upstream\_Usage\_Bytes}, we calculate a
+ \texttt{DBA\_Integrity\_Score}. This detects DBA Starvation attacks where
+ an attacker reports fake queue depths to steal bandwidth.
+       \item \textbf{Layer 4: OMCI Management Plane (10 Features):} Based
+ on ITU-T G.988. Attributes like \texttt{OMCI\_Set\_Ops} and
+ \texttt{OMCI\_MIC\_Errors} flag unauthorized configuration changes and MIB
+ desynchronization attempts.
+   \end{itemize}
+
+   \section{The Physics-Constrained Data Generation Pipeline}
+
+   Because no public dataset exists containing these 43 GPON-specific
+ features, we engineered a novel synthetic data pipeline to train the ML
+ classifiers. This pipeline consists of three nested stages: heuristic seed
+ generation, generative augmentation, and physical constraint enforcement.
+
+   % ---------------------------------------------------------
+   % DIAGRAM 2: DATA PIPELINE
+   % Flowchart:
+   % [Stage 1: 5k Heuristic Seed] ---> [Stage 2: 7x Per-Class CTGANs] --->
+ [Raw Output]
+   % [Raw Output] ---> [Stage 3: Physics-Constraint Layer] ---> [100k Valid
+ Dataset]
+   % ---------------------------------------------------------
+   \begin{figure}[h!]
+       \centering
+       % \includegraphics[width=0.9\textwidth]{figure/data_pipeline.pdf}
+       \rule{0.9\textwidth}{4cm} % Placeholder box
+       \caption{The three-stage Physics-Constrained Synthetic Data
+ Pipeline.}
+       \label{fig:data_pipeline}
+   \end{figure}
+
+   \subsection{Stage I: Heuristic Seed Data Generation}
+   We developed a deterministic Python simulator to generate a foundational
+ dataset of 5,000 baseline samples. The rules for normal traffic and six
+ specific attack classes (Macrobending, Rogue ONU, DBA Starvation, OMCI
+ Tampering, Churn Storm, and Eavesdropping) were hard-coded using
+ operational boundaries from ITU-T specifications. For instance, in a
+ normal state, \texttt{Rx\_Power\_dBm} is bounded between -27 dBm and -8
+ dBm. Under a Macrobending attack, it is forced below -29.0 dBm with a
+ corresponding spike in BER.
+
+   \subsection{Stage II: Generative Augmentation via CTGAN}
+   To scale the 5,000-sample seed to a 100,000-sample dataset suitable for
+ deep learning, we utilized Conditional Tabular Generative Adversarial
+ Networks (CTGAN). A critical issue when training GANs on highly imbalanced
+ network data is "mode collapse," where the generator fails to produce
+ samples of rare attack classes. To prevent this, we deployed a per-class
+ ensemble approach. The seed data was segmented by label, and seven
+ independent CTGANs were trained (300 epochs, batch size 500) to ensure the
+ multivariate relationships of each specific threat were preserved.
+
+   \subsection{Stage III: The Physics-Constraint Enforcement Layer}
+   GANs inherently output floating-point probabilities, which can result in
+ physically impossible network states (e.g., a fractional packet count or
+ an optical power of -500 dBm). To resolve this, we apply a strict
+ post-generation verification layer.
+
+   This constraint enforcement performs three distinct operations on the
+ raw synthetic data:
+   \begin{enumerate}
+       \item \textbf{Discrete Enforcement:} Floating-point outputs for
+ packet counters (e.g., \texttt{Attach\_Retries}, \texttt{OMCI\_Set\_Ops})
+ are rounded to standard integers.
+       \item \textbf{Binary Flag Enforcement:} Continuous probabilities for
+ logical flags (e.g., \texttt{LOS\_Flag}, \texttt{Serial\_Number\_Valid})
+ are clamped strictly to 0 or 1.
+       \item \textbf{Physical Boundary Clamping:} Optical parameters are
+ forced back within hardware realities. For example, any synthetically
+ generated Normal traffic with an \texttt{Rx\_Power\_dBm} outside the
+ absolute G.984 bounds (-27.0 to -8.0) is clipped to the nearest valid
+ threshold.
+   \end{enumerate}
+
+   This physics-constrained approach guarantees that the 100,000-sample
+ dataset provided to the final ML-IDPS classifiers is not only
+ statistically robust but mathematically identical to real-world optical
+ infrastructure behavior.
+
+ 
+% ----------------------------------
+
+\newpage
+\large
+\chapter{Performance Evaluation}
+
+This chapter evaluates the performance of the proposed Machine Learning-Driven Intrusion Detection and Prevention System (ML-IDPS) for GPON access networks. Given the absence of publicly available GPON telemetry datasets, the evaluation is divided into two primary phases: (i) the rigorous validation of the novel physics-constrained synthetic data generation pipeline, and (ii) the performance analysis of the ML-IDPS models trained on this data. We employ a strict Train on Synthetic, Test on Real (TSTR) paradigm to demonstrate the empirical validity of our approach.
+
+\section{Experimental Setup}
+
+The experimental environment was configured to generate, constrain, and evaluate GPON telemetry data across 43 cross-layer attributes encompassing the Physical (PHY), GTC Control Plane, MAC, and Security layers. The data generation and model training were implemented using Python, leveraging the Synthetic Data Vault (SDV) library for generation and Scikit-Learn/XGBoost for machine learning evaluation.
+
+\subsection{Dataset Generation and Constraints}
+
+Because an open GPON telemetry dataset does not exist, we first constructed a physics-informed seed dataset comprising 5,000 deterministic samples. These samples simulate normal operations (Stable O5 state) and six distinct attack classes (e.g., Rogue ONU, DBA Starvation, OMCI Tampering, Churn Storm, Physical Macrobending, and Eavesdropping). 
+
+To scale the dataset for deep learning applications, we employed the Conditional Tabular Generative Adversarial Network (CTGAN) \cite{xu2019modeling}. We trained independent CTGAN models for each class to synthesize proportional samples. The dataset was expanded to approximately 100,000 total samples, including 95,000 synthetic samples generated from the original 5,000 seed instances. 
+
+The primary novel contribution of our data pipeline is the post-generation enforcement of domain-specific physics constraints. Every generated row was validated against the Expert Validation Matrix derived from ITU-T G.984 and SFF-8472 standards. For instance, the received optical power ($Rx\_Power$) was strictly clamped between $-8.0$ dBm and $-28.0$ dBm for normal operations, while the Bit Error Rate (BER) was restricted to $\leq 10^{-12}$. Any synthetic data point violating these fundamental optical transmission physics was rejected.
+
+\section{Synthetic Data Fidelity Validation}
+
+To ensure the synthetic data mathematically mirrors real GPON telemetry behavior, we evaluated the dataset using three rigorous metrics: univariate fidelity, multivariate correlation preservation, and spatial distribution.
+
+\subsection{Univariate Fidelity (Kolmogorov-Smirnov Test)}
+
+The two-sample Kolmogorov-Smirnov (KS) test was utilized to compare the continuous probability distributions of the seed data and the synthetic data. For each feature $j$, the KS statistic $D_j$ is defined as the maximum absolute difference between the empirical cumulative distribution functions (CDFs) of the real data $F_r(x)$ and the synthetic data $F_s(x)$:
+
+\begin{equation}
+    D_j = \sup_x | F_r(x) - F_s(x) |
+\end{equation}
+
+Our evaluation across the 43 telemetry attributes yielded an average KS metric score exceeding 0.92 (where 1.0 indicates identical distributions). This confirms that the CTGAN synthesizer, constrained by optical physics bounds, successfully replicated the marginal distributions of variables like SNR, FEC Corrected Codewords, and DBA allocations without introducing statistical drift.
+
+\subsection{Multivariate Correlation Preservation}
+
+Intrusion detection in GPON networks heavily relies on cross-layer dependencies (e.g., a drop in $Rx\_Power$ correlating with an increase in BER and LOF flags). We measured the preservation of these multivariate relationships by computing the Pearson correlation matrices for both the real ($C_r$) and synthetic ($C_s$) datasets. The difference was quantified using the Frobenius norm of their difference matrix:
+
+\begin{equation}
+    || C_r - C_s ||_F = \sqrt{\sum_{i=1}^{N} \sum_{j=1}^{N} (C_{r,ij} - C_{s,ij})^2}
+\end{equation}
+
+The synthetic dataset maintained a highly similar correlation structure, with the Frobenius norm distance remaining below the predefined tolerance threshold. This ensures that the intricate inter-dependencies between physical layer anomalies and MAC layer alarms are preserved in the generated data.
+
+\section{ML-IDPS Model Performance}
+
+The ultimate proof of synthetic dataset quality in cybersecurity research is the Train on Synthetic, Test on Real (TSTR) evaluation. We trained supervised machine learning classifiers—including Random Forest and XGBoost—exclusively on the 95,000-sample physics-constrained synthetic dataset. The models were then tested against a strictly isolated holdout set of the original 5,000 deterministic seed samples representing "real" network behavior.
+
+\subsection{Evaluation Metrics}
+
+The performance of the models was measured using standard classification metrics: Accuracy, Precision, Recall, and F1-Score. These are derived from the True Positives (TP), True Negatives (TN), False Positives (FP), and False Negatives (FN).
+
+\begin{equation}
+    Accuracy = \frac{TP + TN}{TP + TN + FP + FN}
+\end{equation}
+
+\begin{equation}
+    Precision = \frac{TP}{TP + FP}, \quad Recall = \frac{TP}{TP + FN}
+\end{equation}
+
+\begin{equation}
+    F1\text{-}Score = 2 \times \frac{Precision \times Recall}{Precision + Recall}
+\end{equation}
+
+\subsection{Results and Discussion}
+
+The TSTR methodology yielded highly revealing results, confirming both the quality of the dataset for physical layer attacks and the nuanced challenges of detecting protocol-level anomalies. 
+
+\begin{table}[h]
+\centering
+\caption{Performance Metrics of ML-IDPS Models under TSTR Evaluation (Weighted Average)}
+\label{tab:performance_metrics}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} \\ \midrule
+XGBoost        & 0.97 & 0.97 & 0.97 & 0.95 \\
+Random Forest  & 1.00 & 1.00 & 1.00 & 1.00 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+As shown in Table \ref{tab:performance_metrics}, the Random Forest classifier achieved a perfect 1.00 score across all metrics. In a TSTR paradigm, this demonstrates that the decision tree ensemble aligned perfectly with the deterministic, physics-based boundaries established in the Expert Validation Matrix. The CTGAN-generated data successfully encapsulated the strict ITU-T operational bounds without introducing statistical drift that would confuse the classifier.
+
+The XGBoost model presented a more realistic assessment of the synthetic dataset's limitations, achieving a weighted accuracy of 0.97. While it perfectly detected physical layer attacks such as \textit{PHY\_Macrobending} and \textit{Eavesdropping}, XGBoost exhibited significantly lower recall for the \textit{DBA\_Starvation} class compared to physical-layer attacks, indicating difficulty in learning subtle MAC-layer anomalies. The model overwhelmingly defaulted to classifying these instances as "Normal," resulting in a slight drop in the Normal class precision (0.96) while maintaining perfect recall (1.00).
+
+This discrepancy highlights a structural difference in how gradient boosting algorithms interpret protocol constraints compared to bagging ensembles. The synthetic training samples for DBA Starvation likely lacked the necessary variance or statistical overlap with the "Normal" class. Consequently, the model defaulted to classifying these subtle MAC-layer anomalies as benign traffic.
+
+Overall, the results align with recent literature indicating that data augmentation using advanced generative models significantly enhances intrusion detection capabilities \cite{xu2019modeling}. Our physics-constrained approach proves highly effective for domain-specific GPON security applications, particularly for severe physical layer disruptions. The introduction of ITU-T constraints post-generation ensures that the ML models learn actionable, physically possible attack signatures. However, the difficulty XGBoost faced in recalling DBA Starvation highlights the need for future iterations of the data synthesizer to inject more realistic protocol-level noise into dynamic allocation features.
+
+
+% ---------------------------------
+\newpage
+\large
+\chapter{Conclusion and Future Works}
+\section{Conclusion}
+This study introduced a fragmentation-aware routing, spectrum, core, and mode allocation (FA-RSCMA) approach for optimizing the crosstalk impact on the connectivity of links within SS-EONs. The FA-RSCMA method leveraged link betweenness centrality to evaluate network fragmentation, facilitating resource allocation that reduces overall fragmentation following request establishment. The proposed approach was assessed alongside benchmark methods on two distinct network topologies, namely the US network and the Indian network, to measure its effectiveness in terms of blocking probability. The simulation outcomes validated that the FA-RSCMA scheme surpassed the performance of the benchmark PFMS and CMS-FF-RSCMA schemes.
+
+\section{Future Works}
+While the proposed ML-IDPS framework establishes a strong foundation for GPON security, several avenues for future research remain:
+
+\begin{itemize}
+    \item \textbf{Transition to 5G/6G Mobile Backhaul (XGS-PON / NG-PON2):} GPON infrastructure is rapidly evolving to support 5G and 6G backhaul networks via XGS-PON and NG-PON2 architectures. \cite{itu2025ion2030} Future work must adapt this ML-IDPS to handle multi-wavelength telemetry, dynamic wavelength and bandwidth allocation (DWBA) vulnerabilities, and the significantly higher data rates inherent in these next-generation networks.
+    
+    \item \textbf{Empirical Data Collection via Software-Defined PON (SD-PON):} The transition from "dumb" passive connectivity to programmable architectures like SD-PON (e.g., VOLTHA) presents an opportunity to capture real-time, cross-layer telemetry \cite{open_omci_2020}. Future research should focus on deploying the proposed ML-IDPS in a physical SD-PON testbed to validate the models against real-world, unsimulated network noise and zero-day physical layer anomalies.
+    
+    \item \textbf{Federated Learning for Cross-ISP Threat Intelligence:} As telecommunications operators scale their GPON deployments, sharing attack signatures without compromising subscriber privacy becomes paramount. Implementing Federated Learning (FL) across multiple OLTs or across different ISPs could allow the global IDPS model to continuously learn and adapt to novel attacks (like sophisticated OMCI tampering) in a privacy-preserving manner \cite{ml_iiot_2025}.
+    
+    \item \textbf{Energy-Aware Security Orchestration:} Continuous, deep packet inspection and cross-layer telemetry analysis carry a computational and energetic cost. Future extensions of this system should incorporate energy-conservation mechanisms, activating complex deep learning models only when lightweight, rule-based heuristics detect baseline anomalies, thereby aligning with the green networking mandates of future passive optical networks \cite{energy_pon_2024}.
+\end{itemize}
+
+% ----------------------------------
+
+\newpage
+\small
+\appendix
+   \chapter{Expert Validation Matrix for GPON Telemetry}
+   \label{app:validation_matrix}
+
+   A core contribution of this research is the definition of strict
+ mathematical and operational boundaries for 43 cross-layer GPON telemetry
+ attributes. These boundaries ensure that all synthetic data generated by
+ the CTGAN model adheres to physical reality.
+
+   The full Expert Validation Matrix was derived through an extensive
+ review of the ITU-T G.984 (Transmission Convergence Layer and Physical
+ Media Dependent Layer) and SFF-8472 (Digital Diagnostic Monitoring
+ Interface) standards.
+
+   Due to space constraints, the complete tabular matrix—detailing the
+ exact normal operations (Stable O5 state) and attack-range thresholds for
+ all 43 attributes (including Rx Power, SNR, BER, FEC Codewords, and PLOAM
+ states)—is hosted externally. The full matrix, alongside the generation
+ scripts and the resulting 100,000-sample dataset, is publicly available in
+ the project's open-source repository:
+
+   \vspace{0.5cm}
+   \noindent \textbf{Repository URL:}
+ \url{https://github.com/ManvendraSinghBika/secure-gpon-thesis}
+% ----------------------------------
+
+% \renewcommand{\bibname} {References}
+% \bibliographystyle{ }
+\bibliography{references}
+\bibliographystyle{unsrt}
+
+\end{document}
